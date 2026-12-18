@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6750a4">
+  <meta name="description" content="Simple everyday spoken English lessons with Telugu meanings and practice.">
+  <title>Everyday English</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary:#6750a4; --on-primary:#fff; --bg:#f7f5fa; --surface:#fff;
+      --surface-2:#f0edf6; --text:#1d1b20; --muted:#625d68; --outline:#ded9e5;
+      --good:#216b43; --bad:#b3261e; --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit;cursor:pointer}
+    .app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px}
+    header{padding:26px 20px 18px;background:linear-gradient(145deg,#eee8fa,#f7f5fa)}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--primary);text-transform:uppercase}
+    .install{border:0;border-radius:999px;background:var(--primary);color:white;padding:9px 15px;font-weight:650}
+    h1{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:22px 0 8px;letter-spacing:-.04em}
+    .subtitle{margin:0;color:var(--muted);max-width:540px}
+    .progress-wrap{margin-top:22px;background:#e4deed;border-radius:99px;height:8px;overflow:hidden}
+    .progress{height:100%;width:0;background:var(--primary);transition:width .25s}
+    .progress-label{font-size:12px;color:var(--muted);margin-top:7px}
+    main{padding:18px 16px}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:2px 2px 14px;scrollbar-width:none}
+    .tab{white-space:nowrap;border:1px solid var(--outline);border-radius:999px;padding:9px 15px;background:var(--surface);color:var(--text)}
+    .tab[aria-selected="true"]{background:var(--primary);color:white;border-color:var(--primary)}
+    .panel{display:none}.panel.active{display:block}
+    .section-title{font-size:22px;letter-spacing:-.025em;margin:12px 4px 4px}
+    .section-note{color:var(--muted);margin:0 4px 16px}
+    .sentence{background:var(--surface);border:1px solid var(--outline);border-radius:18px;padding:16px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+    .sentence .en{font-size:17px;font-weight:700;margin:0 0 3px}
+    .sentence .te{color:var(--muted);margin:0;font-size:14px}
+    .num{font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:99px;padding:4px 8px}
+    .speak{border:0;background:var(--surface-2);color:var(--primary);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:650}
+    .speak:active,.tab:active,.primary:active{transform:scale(.98)}
+    .conversation{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:17px;margin:12px 0}
+    .bubble{padding:11px 13px;border-radius:16px;margin:9px 0;max-width:92%;background:var(--surface-2)}
+    .bubble.right{margin-left:auto;background:#e9e1f8}
+    .speaker{font-size:11px;font-weight:750;color:var(--primary);text-transform:uppercase;letter-spacing:.06em}
+    .translation{font-size:13px;color:var(--muted);margin-top:3px}
+    .quiz-card{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:18px;margin-top:14px}
+    .question{font-weight:700;font-size:18px;margin:0 0 14px}
+    .choice{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--outline);border-radius:14px;background:white;margin:8px 0;color:var(--text)}
+    .choice.selected{border:2px solid var(--primary);background:#f5f0ff;padding:11px 13px}
+    .choice.correct{border-color:var(--good);background:#edf7f0}
+    .choice.wrong{border-color:var(--bad);background:#fff0ef}
+    .feedback{font-size:14px;margin:12px 0;color:var(--muted)}
+    .primary{background:var(--primary);color:white;border:0;border-radius:999px;padding:12px 18px;font-weight:700}
+    .secondary{background:var(--surface-2);color:var(--primary);border:0;border-radius:999px;padding:11px 16px;font-weight:700}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .tip{background:#eee8fa;border-radius:18px;padding:16px;margin:16px 0;color:#332b43}
+    .tip strong{display:block;margin-bottom:4px}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--outline);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+    .bottom-inner{width:min(100%,720px);display:flex;justify-content:space-around}
+    .nav-btn{border:0;background:transparent;color:var(--muted);font-size:12px;padding:5px 14px;border-radius:14px}
+    .nav-btn span{display:block;font-size:20px;line-height:1.2;margin-bottom:2px}
+    .nav-btn.active{color:var(--primary);background:var(--surface-2);font-weight:700}
+    .empty{color:var(--muted);font-size:14px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+    @media(min-width:600px){main{padding:22px 22px}.sentence{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="topline">
+      <div class="brand">Everyday English · రోజువారీ ఇంగ్లీష్</div>
+      <button class="install" id="installBtn" hidden>Install app</button>
+    </div>
+    <h1>Speak a little English every day.</h1>
+    <p class="subtitle">Simple sentences, Telugu meanings and small practice activities. Learn at your own pace.</p>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <div class="progress-label" id="progressLabel">Your learning progress: 0 of 5 quiz questions</div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Lessons">
+      <button class="tab" data-panel="agree" aria-selected="true">Agreeing</button>
+      <button class="tab" data-panel="disagree" aria-selected="false">Disagreeing</button>
+      <button class="tab" data-panel="unsure" aria-selected="false">Not sure</button>
+      <button class="tab" data-panel="daily" aria-selected="false">Daily phrases</button>
+      <button class="tab" data-panel="talk" aria-selected="false">Conversations</button>
+      <button class="tab" data-panel="quiz" aria-selected="false">Practice quiz</button>
+    </div>
+
+    <section class="panel active" id="agree">
+      <h2 class="section-title">Agreeing with someone</h2>
+      <p class="section-note">ఎవరైనా చెప్పిన మాటతో ఒప్పుకోవడం.</p>
+      <div id="agreeList"></div>
+    </section>
+    <section class="panel" id="disagree">
+      <h2 class="section-title">Disagreeing politely</h2>
+      <p class="section-note">ఎవరైనా చెప్పిన మాటతో ఏకీభవించకపోవడం.</p>
+      <div id="disagreeList"></div>
+    </section>
+    <section class="panel" id="unsure">
+      <h2 class="section-title">When you are not sure</h2>
+      <p class="section-note">ఏదైనా విషయం గురించి ఖచ్చితంగా తెలియనప్పుడు.</p>
+      <div id="unsureList"></div>
+    </section>
+    <section class="panel" id="daily">
+      <h2 class="section-title">Useful everyday phrases</h2>
+      <p class="section-note">రోజువారీ సంభాషణల్లో తరచుగా ఉపయోగించే మాటలు.</p>
+      <div id="dailyList"></div>
+    </section>
+    <section class="panel" id="talk">
+      <h2 class="section-title">Real-life conversations</h2>
+      <p class="section-note">చిన్న సంభాషణల ద్వారా వాక్యాలను ఎలా ఉపయోగించాలో నేర్చుకోండి.</p>
+      <div class="conversation">
+        <div class="bubble"><div class="speaker">Person A</div>We should clean the house today.<div class="translation">ఈరోజు మనం ఇల్లు శుభ్రం చేయాలి.</div></div>
+        <div class="bubble right"><div class="speaker">Person B</div>Yes, you're right. Let's do it.<div class="translation">అవును, నువ్వు చెప్పింది నిజమే. చేద్దాం.</div></div>
+      </div>
+      <div class="conversation">
+        <div class="bubble"><div class="speaker">Person A</div>Let's go shopping today.<div class="translation">ఈరోజు షాపింగ్‌కి వెళ్దాం.</div></div>
+        <div class="bubble right"><div class="speaker">Person B</div>I don't think so. I'm busy today.<div class="translation">నేను అలా అనుకోవడం లేదు. ఈరోజు నేను బిజీగా ఉన్నాను.</div></div>
+      </div>
+      <div class="conversation">
+        <div class="bubble"><div class="speaker">Person A</div>Do you like this dress?<div class="translation">నీకు ఈ డ్రెస్ నచ్చిందా?</div></div>
+        <div class="bubble right"><div class="speaker">Person B</div>Yes, I love it. It's beautiful.<div class="translation">అవును, నాకు చాలా నచ్చింది. చాలా అందంగా ఉంది.</div></div>
+      </div>
+      <div class="tip"><strong>Speaking tip</strong>Read each conversation aloud twice. Try to say Person B's answer without looking.</div>
+    </section>
+    <section class="panel" id="quiz">
+      <h2 class="section-title">Quick practice</h2>
+      <p class="section-note">సరైన ఇంగ్లీష్ వాక్యాన్ని ఎంచుకోండి.</p>
+      <div class="quiz-card" id="quizCard"></div>
+    </section>
+    <div class="tip"><strong>Small daily goal</strong>Learn five sentences today. Say them aloud and try using one sentence in a real conversation.</div>
+  </main>
+  <footer>Your progress is saved on this device.</footer>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <div class="bottom-inner">
+    <button class="nav-btn active" data-panel="agree"><span>💬</span>Lessons</button>
+    <button class="nav-btn" data-panel="talk"><span>🗣️</span>Talk</button>
+    <button class="nav-btn" data-panel="quiz"><span>✓</span>Practice</button>
+  </div>
+</nav>
+<script>
+const lessons = {
+  agree: [
+    ["I agree.","నేను ఒప్పుకుంటాను."],
+    ["Yes, you are right.","అవును, నువ్వు చెప్పింది నిజమే."],
+    ["Exactly!","ఖచ్చితంగా!"],
+    ["That's true.","అది నిజమే."],
+    ["I think so too.","నేను కూడా అలాగే అనుకుంటున్నాను."],
+    ["You are absolutely right.","నువ్వు పూర్తిగా కరెక్ట్."],
+    ["I feel the same way.","నాకు కూడా అలాగే అనిపిస్తోంది."],
+    ["That's a good idea.","అది మంచి ఆలోచన."],
+    ["I couldn't agree more.","నేను పూర్తిగా ఏకీభవిస్తున్నాను."],
+    ["Sure, why not?","తప్పకుండా, ఎందుకు కాదు?"]
+  ],
+  disagree: [
+    ["I don't agree.","నేను ఒప్పుకోను."],
+    ["I don't think so.","నేను అలా అనుకోవడం లేదు."],
+    ["I disagree with you.","నేను నీతో ఏకీభవించడం లేదు."],
+    ["Not really.","అలా ఏమీ లేదు / పూర్తిగా కాదు."],
+    ["I don't think that's right.","అది సరైనది అని నేను అనుకోవడం లేదు."],
+    ["That's not true.","అది నిజం కాదు."],
+    ["I have a different opinion.","నాకు వేరే అభిప్రాయం ఉంది."],
+    ["I understand, but I disagree.","నాకు అర్థమైంది, కానీ నేను ఒప్పుకోను."],
+    ["Maybe, but I think differently.","కావచ్చు, కానీ నేను వేరేలా ఆలోచిస్తున్నాను."],
+    ["Let's agree to disagree.","మన అభిప్రాయాలు వేరుగా ఉన్నాయని అంగీకరిద్దాం."]
+  ],
+  unsure: [
+    ["Maybe.","కావచ్చు."],
+    ["I'm not sure.","నాకు ఖచ్చితంగా తెలియదు."],
+    ["I think so.","అలాగే అనుకుంటున్నాను."],
+    ["It depends.","అది పరిస్థితిని బట్టి ఉంటుంది."],
+    ["Let me think.","నన్ను ఆలోచించనివ్వు."],
+    ["I'm not sure about that.","దాని గురించి నాకు ఖచ్చితంగా తెలియదు."],
+    ["You may be right.","నువ్వు చెప్పింది నిజం కావచ్చు."],
+    ["I need some time to decide.","నిర్ణయం తీసుకోవడానికి నాకు కొంత సమయం కావాలి."]
+  ],
+  daily: [
+    ["No problem.","సమస్య లేదు."],
+    ["That's okay.","పర్లేదు."],
+    ["Of course!","తప్పకుండా!"],
+    ["Why not?","ఎందుకు కాదు?"],
+    ["I don't mind.","నాకు అభ్యంతరం లేదు."],
+    ["It's up to you.","అది నీ ఇష్టం."],
+    ["As you wish.","నీ ఇష్టం ప్రకారం."],
+    ["Don't worry.","బాధపడకు."],
+    ["Never mind.","పర్లేదు, వదిలేయి."],
+    ["That's fine with me.","నాకు అది సమ్మతమే."],
+    ["I understand.","నాకు అర్థమైంది."],
+    ["I got your point.","నువ్వు చెప్పింది నాకు అర్థమైంది."]
+  ]
+};
+const quiz = [
+  {q:"నేను ఒప్పుకుంటాను.",o:["I agree.","I am agree.","I agreeing."],a:0,why:"Say “I agree.” Do not add “am”."},
+  {q:"నాకు ఖచ్చితంగా తెలియదు.",o:["I don't know sure.","I'm not sure.","I not sure."],a:1,why:"“I'm not sure” is a natural everyday expression."},
+  {q:"అది మంచి ఆలోచన.",o:["That's good idea.","That's a good idea.","That good idea."],a:1,why:"Use “a” before “good idea”."},
+  {q:"నేను నీతో ఏకీభవించడం లేదు.",o:["I don't agree with you.","I am not agree.","I no agree with you."],a:0,why:"Use “don't” + the base verb “agree”."},
+  {q:"అది నీ ఇష్టం.",o:["It's your wish up.","It's up to you.","You up to it."],a:1,why:"“It's up to you” means the choice is yours."}
+];
+const $ = s => document.querySelector(s);
+const saved = JSON.parse(localStorage.getItem("everydayEnglishProgress") || '{"completed":[]}');
+function renderList(key, target) {
+  $(target).innerHTML = lessons[key].map((item,i)=>`
+    <article class="sentence">
+      <div><p class="en">${item[0]}</p><p class="te">${item[1]}</p></div>
+      <div style="display:grid;gap:8px;justify-items:end"><span class="num">${i+1}</span><button class="speak" data-say="${item[0].replace(/"/g,'&quot;')}">🔊 Listen</button></div>
+    </article>`).join("");
+}
+renderList("agree","#agreeList"); renderList("disagree","#disagreeList");
+renderList("unsure","#unsureList"); renderList("daily","#dailyList");
+document.addEventListener("click", e=>{
+  const speak = e.target.closest("[data-say]");
+  if(speak && "speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(speak.dataset.say);u.lang="en-IN";speechSynthesis.speak(u);}
+});
+function showPanel(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.panel===id)));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+let current=0, selected=null, checked=false;
+function renderQuiz(){
+  const q=quiz[current];
+  $("#quizCard").innerHTML=`
+    <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px"><span>Question ${current+1} of ${quiz.length}</span><span>${saved.completed.length} correct so far</span></div>
+    <p class="question">${q.q}</p>
+    <div>${q.o.map((v,i)=>`<button class="choice ${selected===i?'selected':''} ${checked&&i===q.a?'correct':''} ${checked&&selected===i&&i!==q.a?'wrong':''}" data-choice="${i}" ${checked?'disabled':''}>${v}</button>`).join("")}</div>
+    <p class="feedback" aria-live="polite">${checked?(selected===q.a?'Correct! Well done.':'Not quite. '+q.why):'Choose one answer.'}</p>
+    <div class="actions">${!checked?'<button class="primary" id="checkAnswer" '+(selected===null?'disabled':'')+'>Check answer</button>':'<button class="primary" id="nextQuestion">'+(current===quiz.length-1?'Finish':'Next question')+'</button>'}</div>`;
+  document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.choice);renderQuiz();}));
+  $("#checkAnswer")?.addEventListener("click",()=>{
+    checked=true;
+    if(selected===q.a&&!saved.completed.includes(current)){saved.completed.push(current);localStorage.setItem("everydayEnglishProgress",JSON.stringify(saved));}
+    updateProgress();renderQuiz();
+  });
+  $("#nextQuestion")?.addEventListener("click",()=>{
+    if(current===quiz.length-1){current=0;selected=null;checked=false;showPanel("agree");}
+    else{current++;selected=null;checked=false;renderQuiz();}
+  });
+}
+function updateProgress(){
+  const n=saved.completed.length;$("#progress").style.width=(n/quiz.length*100)+"%";
+  $("#progressLabel").textContent=`Your learning progress: ${n} of ${quiz.length} quiz questions answered correctly`;
+}
+updateProgress();renderQuiz();
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#installBtn").hidden=false;});
+$("#installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#installBtn").hidden=true;});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
